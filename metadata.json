@@ -1,0 +1,6 @@
+{
+  "name": "¡Feliz Cumpleaños! — Experiencia Interactiva",
+  "description": "Página web interactiva de cumpleaños con animación de confeti, carta especial, galería de recuerdos, reloj de celebración, música box y sorpresa final.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

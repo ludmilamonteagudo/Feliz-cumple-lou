@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¡Feliz Cumpleaños! — Una Sorpresa Especial</title>
+    <meta
+      name="description"
+      content="Una experiencia digital de cumpleaños diseñada con cariño: carta personalizada, galería de recuerdos, reloj de celebración y sorpresa final."
+    />
+    <meta property="og:title" content="¡Feliz Cumpleaños! — Una Sorpresa Especial" />
+    <meta
+      property="og:description"
+      content="Abre tu sorpresa de cumpleaños: mensajes especiales, recuerdos inolvidables y una celebración mágica."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tipografías elegantes para títulos y legibles para lectura -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Lienzo global para confeti y polvo mágico dorado -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Capa celestial: constelaciones sutiles, estrellas fugaces y polvo luminoso -->
+    <div id="celestial-sky" class="celestial-sky" aria-hidden="true">
+      <svg class="constellation-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <!-- Constelación izquierda -->
+        <g class="constellation-group" stroke="rgba(214, 184, 121, 0.24)" stroke-width="0.9">
+          <path d="M130 190 L215 148 L295 210 L260 305 L165 280 Z" />
+          <path d="M295 210 L390 175" stroke-dasharray="3 4" />
+        </g>
+        <g fill="#F2DCA9" opacity="0.72">
+          <circle cx="130" cy="190" r="2.2" />
+          <circle cx="215" cy="148" r="2.8" />
+          <circle cx="295" cy="210" r="2" />
+          <circle cx="260" cy="305" r="2.4" />
+          <circle cx="165" cy="280" r="1.8" />
+          <circle cx="390" cy="175" r="2" />
+        </g>
+
+        <!-- Constelación derecha -->
+        <g class="constellation-group" stroke="rgba(214, 184, 121, 0.22)" stroke-width="0.9">
+          <path d="M1080 150 L1165 118 L1245 170 L1320 132" />
+          <path d="M1165 118 L1192 225 L1275 268" stroke-dasharray="3 4" />
+        </g>
+        <g fill="#F2DCA9" opacity="0.7">
+          <circle cx="1080" cy="150" r="2" />
+          <circle cx="1165" cy="118" r="2.8" />
+          <circle cx="1245" cy="170" r="2.2" />
+          <circle cx="1320" cy="132" r="2.4" />
+          <circle cx="1192" cy="225" r="1.8" />
+          <circle cx="1275" cy="268" r="2.2" />
+        </g>
+
+        <!-- Constelación inferior sutil -->
+        <g class="constellation-group" stroke="rgba(242, 220, 169, 0.16)" stroke-width="0.8">
+          <path d="M180 710 L260 675 L340 730 L420 695" />
+          <path d="M1040 690 L1120 740 L1215 700 L1290 760" />
+        </g>
+        <g fill="#D6B879" opacity="0.6">
+          <circle cx="180" cy="710" r="1.8" />
+          <circle cx="260" cy="675" r="2.3" />
+          <circle cx="340" cy="730" r="1.8" />
+          <circle cx="420" cy="695" r="2.1" />
+          <circle cx="1040" cy="690" r="2" />
+          <circle cx="1120" cy="740" r="2.4" />
+          <circle cx="1215" cy="700" r="1.8" />
+          <circle cx="1290" cy="760" r="2.2" />
+        </g>
+
+        <!-- Lunas crecientes celestiales -->
+        <path
+          d="M114 96 A20 20 0 1 0 138 124 A15 15 0 1 1 114 96 Z"
+          fill="rgba(242, 220, 169, 0.28)"
+        />
+        <path
+          d="M1325 604 A16 16 0 1 0 1346 626 A12 12 0 1 1 1325 604 Z"
+          fill="rgba(214, 184, 121, 0.25)"
+        />
+      </svg>
+      <div id="shooting-stars-layer" class="shooting-stars-layer"></div>
+    </div>
+
+    <!-- Capa ambiental de estrellas brillantes, símbolos celestiales y polvo dorado -->
+    <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+    <!-- Barra de navegación superior (3 zonas limpias) -->
+    <header class="site-header" id="site-header">
+      <a href="#bienvenida" class="brand-wordmark">Para Ti, Hoy</a>
+
+      <nav class="main-nav" aria-label="Secciones de celebración">
+        <a href="#bienvenida" class="nav-link">Bienvenida</a>
+        <a href="#carta" class="nav-link">Carta</a>
+        <a href="#recuerdos" class="nav-link">Recuerdos</a>
+        <a href="#reloj" class="nav-link">Reloj</a>
+        <a href="#sorpresa" class="nav-link">Sorpresa</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="music-toggle"
+          class="music-button"
+          aria-pressed="false"
+          aria-label="Activar o desactivar música de fondo"
+        >
+          <span class="music-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span id="music-label">Música: Off</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. PANTALLA DE BIENVENIDA -->
+      <section id="bienvenida" class="hero-section">
+        <div class="hero-aura" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <p class="editorial-kicker">
+            <span>Una celebración pensada para ti</span>
+            <span aria-hidden="true">·</span>
+            <span id="hero-date-label">Hoy, 10 de diciembre</span>
+          </p>
+
+          <h1 class="hero-title">¡Feliz Cumpleaños!</h1>
+
+          <p class="hero-subtitle">
+            Hoy el mundo celebra la alegría de tenerte. Preparé este rincón digital con recuerdos,
+            palabras sinceras y un poco de magia para recordarte lo especial que eres.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" id="open-surprise-btn" class="primary-cta">
+              <span>Abrir mi sorpresa</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="m19 12-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Detalles ornamentales inspirados en libros antiguos y símbolos celestiales -->
+        <div class="hero-ornament" aria-hidden="true">
+          <svg class="ornament-divider" viewBox="0 0 320 34" fill="none">
+            <line x1="0" y1="17" x2="112" y2="17" stroke="url(#gold-line)" stroke-width="1" />
+            <circle cx="124" cy="17" r="2" fill="#D6B879" />
+            <path d="M142 10 A8 8 0 1 0 151 22 A6.2 6.2 0 1 1 142 10 Z" fill="#F2DCA9" />
+            <path d="M160 5L162.8 14.2L172 17L162.8 19.8L160 29L157.2 19.8L148 17L157.2 14.2L160 5Z" fill="#F2DCA9" />
+            <path d="M178 10 A8 8 0 1 1 169 22 A6.2 6.2 0 1 0 178 10 Z" fill="#D6B879" />
+            <circle cx="196" cy="17" r="2" fill="#D6B879" />
+            <line x1="208" y1="17" x2="320" y2="17" stroke="url(#gold-line)" stroke-width="1" />
+            <defs>
+              <linearGradient id="gold-line" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D6B879" stop-opacity="0" />
+                <stop offset="0.5" stop-color="#F2DCA9" stop-opacity="0.85" />
+                <stop offset="1" stop-color="#D6B879" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 2. MENSAJE ESPECIAL (CARTA PERSONALIZADA) -->
+      <section id="carta" class="section-shell letter-section">
+        <div class="section-header reveal-on-scroll">
+          <p class="section-kicker">01 · Palabras desde el corazón</p>
+          <h2 class="section-title">Una carta para celebrar tu vida</h2>
+        </div>
+
+        <article class="letter-paper reveal-on-scroll" aria-labelledby="letter-heading">
+          <!-- Marco ornamental de libro antiguo con esquinas doradas y estrellas -->
+          <span class="letter-inner-frame" aria-hidden="true"></span>
+          <span class="corner-accent top-left" aria-hidden="true"></span>
+          <span class="corner-accent top-right" aria-hidden="true"></span>
+          <span class="corner-accent bottom-left" aria-hidden="true"></span>
+          <span class="corner-accent bottom-right" aria-hidden="true"></span>
+
+          <div class="letter-topbar">
+            <div class="letter-meta">
+              <span id="letter-heading" class="letter-salutation">Querida persona especial,</span>
+              <span class="letter-date-note">Edición conmemorativa de cumpleaños</span>
+            </div>
+
+            <button
+              type="button"
+              id="toggle-edit-letter"
+              class="ghost-action-btn"
+              aria-expanded="false"
+            >
+              Personalizar carta
+            </button>
+          </div>
+
+          <!-- Modo lectura con aparición progresiva del texto -->
+          <div id="letter-read-view" class="letter-body">
+            <p class="letter-paragraph reveal-text" data-delay="0">
+              Hay días en el calendario que brillan con una luz distinta, y hoy es uno de ellos.
+              Celebrar tu cumpleaños es agradecer por tu sonrisa, por la calidez con la que iluminas
+              cada conversación y por todos los pequeños instantes que vuelves extraordinarios sin siquiera intentarlo.
+            </p>
+            <p class="letter-paragraph reveal-text" data-delay="120">
+              Deseo que este nuevo año de vida llegue colmado de mañanas tranquilas, proyectos que te hagan
+              latir el corazón con entusiasmo, abrazos sinceros y motivos infinitos para reír hasta que duela la cara.
+            </p>
+            <p class="letter-paragraph reveal-text" data-delay="240">
+              Que nunca te falte la curiosidad para descubrir nuevos caminos ni la certeza de lo mucho que
+              vales para quienes tenemos la fortuna de caminar cerca de ti. ¡Brindemos por ti hoy y siempre!
+            </p>
+
+            <div class="letter-signature reveal-text" data-delay="360">
+              <p class="signature-closing" id="letter-closing-display">Con todo nuestro cariño</p>
+              <p class="signature-name" id="letter-author-display">Quien celebra tu alegría hoy</p>
+            </div>
+          </div>
+
+          <!-- Modo edición para personalizar la dedicatoria -->
+          <form id="letter-edit-form" class="letter-editor hidden" novalidate>
+            <div class="editor-grid">
+              <label class="editor-field">
+                <span>Saludo inicial</span>
+                <input type="text" id="input-salutation" value="Querida persona especial," />
+              </label>
+              <label class="editor-field">
+                <span>Firma</span>
+                <input type="text" id="input-author" value="Quien celebra tu alegría hoy" />
+              </label>
+            </div>
+
+            <label class="editor-field">
+              <span>Mensaje de la carta (separa los párrafos con una línea en blanco)</span>
+              <textarea id="input-letter-body" rows="6"></textarea>
+            </label>
+
+            <div class="editor-actions">
+              <button type="button" id="reset-letter-btn" class="ghost-action-btn">Restaurar original</button>
+              <button type="submit" class="secondary-cta">Guardar cambios</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <!-- 3. FOTOGRAFÍA Y RECUERDOS (RETRATO ÚNICO) -->
+      <section id="recuerdos" class="section-shell memory-portrait-section">
+        <div class="section-header portrait-section-header reveal-on-scroll">
+          <p class="section-kicker">02 · Página de recuerdos</p>
+          <h2 class="section-title">Un instante guardado</h2>
+        </div>
+
+        <div class="portrait-stage reveal-on-scroll">
+          <!-- Estrellas y partículas doradas flotando alrededor de la fotografía -->
+          <div id="portrait-sparkles" class="portrait-sparkles" aria-hidden="true">
+            <svg class="portrait-orbit-star star-tl" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.3 6.2L20.5 10l-6.2 2.2L12 18.5l-2.3-6.3L3.5 10l6.2-1.8L12 2z" />
+            </svg>
+            <svg class="portrait-orbit-star star-tr" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.3 6.2L20.5 10l-6.2 2.2L12 18.5l-2.3-6.3L3.5 10l6.2-1.8L12 2z" />
+            </svg>
+            <svg class="portrait-orbit-star star-bl" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14.5 3.5a8.5 8.5 0 1 0 6 14.5 6.8 6.8 0 0 1-6-14.5z" />
+            </svg>
+            <svg class="portrait-orbit-star star-br" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.3 6.2L20.5 10l-6.2 2.2L12 18.5l-2.3-6.3L3.5 10l6.2-1.8L12 2z" />
+            </svg>
+          </div>
+
+          <!-- Marco antiguo con borde fino en dorado champagne -->
+          <figure class="vintage-portrait-frame">
+            <span class="portrait-corner top-left" aria-hidden="true"></span>
+            <span class="portrait-corner top-right" aria-hidden="true"></span>
+            <span class="portrait-corner bottom-left" aria-hidden="true"></span>
+            <span class="portrait-corner bottom-right" aria-hidden="true"></span>
+
+            <div class="portrait-mat">
+              <!-- REEMPLAZAR FOTOGRAFÍA: Cambia el atributo src="..." por la ruta de tu imagen vertical -->
+              <img
+                id="memory-portrait-img"
+                src="/assets/aistudio/lourdes_b5ea9eae.png"
+                alt="Retrato especial de cumpleaños"
+                class="portrait-img"
+              />
+
+              <button
+                type="button"
+                id="replace-portrait-btn"
+                class="portrait-replace-btn"
+                aria-label="Cambiar fotografía por una desde tu dispositivo"
+              >
+                Cambiar foto
+              </button>
+            </div>
+          </figure>
+
+          <blockquote class="portrait-quote">
+            “Los recuerdos y momentos más lindos que tengo con vos no están en fotos.”
+          </blockquote>
+        </div>
+
+        <input type="file" id="photo-file-input" accept="image/*" class="sr-only" />
+      </section>
+
+      <!-- 4. RELOJ DE CELEBRACIÓN -->
+      <section id="reloj" class="section-shell clock-section">
+        <div class="clock-layout reveal-on-scroll">
+          <!-- Reloj analógico decorativo -->
+          <div class="analog-clock-card">
+            <div class="clock-face" role="img" aria-label="Reloj decorativo de celebración">
+              <svg viewBox="0 0 260 260" class="clock-svg">
+                <defs>
+                  <linearGradient id="clock-gold-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F2DCA9" />
+                    <stop offset="50%" stop-color="#D6B879" />
+                    <stop offset="100%" stop-color="#987B64" />
+                  </linearGradient>
+                  <radialGradient id="clock-dial-bg" cx="50%" cy="38%" r="65%">
+                    <stop offset="0%" stop-color="#3B2D27" />
+                    <stop offset="68%" stop-color="#28201D" />
+                    <stop offset="100%" stop-color="#211C1A" />
+                  </radialGradient>
+                </defs>
+
+                <circle cx="130" cy="130" r="122" fill="url(#clock-dial-bg)" stroke="url(#clock-gold-ring)" stroke-width="2.2" />
+                <circle cx="130" cy="130" r="110" fill="none" stroke="rgba(214,184,121,0.34)" stroke-width="1" stroke-dasharray="2 5" />
+                <circle cx="130" cy="130" r="76" fill="none" stroke="rgba(242,220,169,0.16)" stroke-width="0.9" />
+
+                <!-- Estrellas cardinales (12, 3, 6, 9) -->
+                <path d="M130 22 L132 27 L137 29 L132 31 L130 36 L128 31 L123 29 L128 27 Z" fill="#F2DCA9" />
+                <path d="M231 123 L233 128 L238 130 L233 132 L231 137 L229 132 L224 130 L229 128 Z" fill="#F2DCA9" />
+                <path d="M130 224 L132 229 L137 231 L132 233 L130 238 L128 233 L123 231 L128 229 Z" fill="#F2DCA9" />
+                <path d="M29 123 L31 128 L36 130 L31 132 L29 137 L27 132 L22 130 L27 128 Z" fill="#F2DCA9" />
+
+                <!-- Media luna decorativa en la esfera -->
+                <path d="M126 154 A12 12 0 1 0 140 169 A9 9 0 1 1 126 154 Z" fill="rgba(242, 220, 169, 0.35)" />
+
+                <!-- Marcadores intermedios -->
+                <g id="clock-ticks" stroke="rgba(233, 220, 200, 0.45)" stroke-width="1.5" stroke-linecap="round"></g>
+
+                <!-- Texto interior del reloj -->
+                <text x="130" y="92" text-anchor="middle" class="clock-dial-caption">HOY CELEBRAMOS</text>
+
+                <!-- Manecillas -->
+                <line id="hand-hour" x1="130" y1="130" x2="130" y2="74" stroke="#FFF2D9" stroke-width="3.2" stroke-linecap="round" />
+                <line id="hand-minute" x1="130" y1="130" x2="130" y2="52" stroke="#E9DCC8" stroke-width="2.2" stroke-linecap="round" />
+                <line id="hand-second" x1="130" y1="144" x2="130" y2="42" stroke="#D6B879" stroke-width="1.5" stroke-linecap="round" />
+
+                <circle cx="130" cy="130" r="5.5" fill="#D6B879" />
+                <circle cx="130" cy="130" r="2" fill="#FFF2D9" />
+              </svg>
+            </div>
+            <p class="clock-time-readout" id="live-time-readout">00:00:00</p>
+          </div>
+
+          <!-- Panel del día de celebración -->
+          <div class="clock-details">
+            <p class="section-kicker">03 · El tiempo de celebrar</p>
+            <h2 class="section-title" id="clock-heading">Hoy es tu día especial</h2>
+            <p class="clock-description" id="clock-description">
+              Cada instante de este 10 de diciembre está hecho para celebrarte, agradecer por tu luz y
+              compartir un nuevo año lleno de magia.
+            </p>
+
+            <div class="clock-mode-bar">
+              <div class="segmented-control" role="group" aria-label="Celebración de hoy">
+                <span class="segment-btn is-active">Celebrar hoy</span>
+              </div>
+            </div>
+
+            <div class="counter-unit">
+              <span class="counter-value">10 de diciembre</span>
+              <span class="counter-label">Día de celebración</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SORPRESA FINAL: TRES CARTAS MISTERIOSAS Y JUEGO DE ADIVINANZAS -->
+      <section id="sorpresa" class="section-shell finale-section">
+        <div class="finale-card reveal-on-scroll">
+          <p class="section-kicker">04 · El último destello</p>
+          <h2 class="section-title">Aún queda una sorpresa guardada</h2>
+          <p class="finale-lead">
+            Cuando estés lista para el gran final, presiona el botón y descubre tres cartas misteriosas
+            que fueron escritas especialmente para vos.
+          </p>
+
+          <div class="finale-action-row">
+            <button type="button" id="reveal-secret-btn" class="primary-cta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.3L19.2 10l-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.7L12 3z" />
+              </svg>
+              <span id="reveal-secret-label">Descubrir las tres cartas</span>
+            </button>
+
+            <button
+              type="button"
+              id="toggle-mystery-editor-btn"
+              class="ghost-action-btn"
+              aria-expanded="false"
+            >
+              Personalizar cartas y respuestas
+            </button>
+          </div>
+
+          <!-- Panel opcional para personalizar textos, autores, opciones y respuestas correctas -->
+          <form id="mystery-editor-form" class="mystery-editor hidden" novalidate>
+            <div class="mystery-editor-header">
+              <h3 class="mystery-editor-title">Configurar las tres cartas misteriosas</h3>
+              <p class="mystery-editor-hint">
+                Edita los mensajes de ejemplo, los nombres posibles y marca la respuesta correcta de cada sobre.
+              </p>
+            </div>
+            <div id="mystery-editor-cards" class="mystery-editor-grid"></div>
+
+            <label class="editor-field mystery-final-field">
+              <span>Mensaje final de cumpleaños (al descubrir las tres cartas)</span>
+              <textarea id="input-final-birthday-message" rows="3"></textarea>
+            </label>
+
+            <div class="editor-actions">
+              <button type="button" id="reset-mystery-btn" class="ghost-action-btn">Restaurar ejemplos</button>
+              <button type="submit" class="secondary-cta">Guardar configuración</button>
+            </div>
+          </form>
+
+          <!-- Escenario de las tres cartas misteriosas -->
+          <div id="mystery-stage" class="mystery-stage hidden" aria-live="polite">
+            <!-- Destellos y partículas doradas alrededor de los sobres -->
+            <div id="envelopes-sparkles" class="envelopes-sparkles" aria-hidden="true"></div>
+
+            <div class="mystery-progress-bar">
+              <span id="mystery-progress-text">Cartas descubiertas: 0 de 3</span>
+            </div>
+
+            <!-- Tres sobres cerrados lado a lado en escritorio, apilados en celular -->
+            <div class="envelopes-grid" id="envelopes-grid">
+              <!-- Sobre 1 -->
+              <article class="envelope-slot" data-letter-index="0">
+                <button
+                  type="button"
+                  class="envelope-card"
+                  data-letter-index="0"
+                  aria-expanded="false"
+                  aria-controls="active-riddle-panel"
+                >
+                  <span class="envelope-ornament tl" aria-hidden="true"></span>
+                  <span class="envelope-ornament tr" aria-hidden="true"></span>
+                  <span class="envelope-ornament bl" aria-hidden="true"></span>
+                  <span class="envelope-ornament br" aria-hidden="true"></span>
+
+                  <span class="envelope-pocket" aria-hidden="true"></span>
+                  <span class="envelope-letter-peek" aria-hidden="true"></span>
+                  <span class="envelope-flap" aria-hidden="true">
+                    <span class="wax-seal">
+                      <span class="wax-seal-glyph">✦</span>
+                    </span>
+                  </span>
+
+                  <span class="envelope-front-label">
+                    <span class="envelope-numeral">Carta I · ✦</span>
+                    <span class="envelope-status" data-status-for="0">Toca para abrir el sobre</span>
+                  </span>
+                </button>
+              </article>
+
+              <!-- Sobre 2 -->
+              <article class="envelope-slot" data-letter-index="1">
+                <button
+                  type="button"
+                  class="envelope-card"
+                  data-letter-index="1"
+                  aria-expanded="false"
+                  aria-controls="active-riddle-panel"
+                >
+                  <span class="envelope-ornament tl" aria-hidden="true"></span>
+                  <span class="envelope-ornament tr" aria-hidden="true"></span>
+                  <span class="envelope-ornament bl" aria-hidden="true"></span>
+                  <span class="envelope-ornament br" aria-hidden="true"></span>
+
+                  <span class="envelope-pocket" aria-hidden="true"></span>
+                  <span class="envelope-letter-peek" aria-hidden="true"></span>
+                  <span class="envelope-flap" aria-hidden="true">
+                    <span class="wax-seal">
+                      <span class="wax-seal-glyph">☾</span>
+                    </span>
+                  </span>
+
+                  <span class="envelope-front-label">
+                    <span class="envelope-numeral">Carta II · ☾</span>
+                    <span class="envelope-status" data-status-for="1">Toca para abrir el sobre</span>
+                  </span>
+                </button>
+              </article>
+
+              <!-- Sobre 3 -->
+              <article class="envelope-slot" data-letter-index="2">
+                <button
+                  type="button"
+                  class="envelope-card"
+                  data-letter-index="2"
+                  aria-expanded="false"
+                  aria-controls="active-riddle-panel"
+                >
+                  <span class="envelope-ornament tl" aria-hidden="true"></span>
+                  <span class="envelope-ornament tr" aria-hidden="true"></span>
+                  <span class="envelope-ornament bl" aria-hidden="true"></span>
+                  <span class="envelope-ornament br" aria-hidden="true"></span>
+
+                  <span class="envelope-pocket" aria-hidden="true"></span>
+                  <span class="envelope-letter-peek" aria-hidden="true"></span>
+                  <span class="envelope-flap" aria-hidden="true">
+                    <span class="wax-seal">
+                      <span class="wax-seal-glyph">✧</span>
+                    </span>
+                  </span>
+
+                  <span class="envelope-front-label">
+                    <span class="envelope-numeral">Carta III · ✧</span>
+                    <span class="envelope-status" data-status-for="2">Toca para abrir el sobre</span>
+                  </span>
+                </button>
+              </article>
+            </div>
+
+            <!-- Pergamino abierto de la carta seleccionada + juego de adivinanzas -->
+            <div id="active-riddle-panel" class="riddle-parchment hidden">
+              <div class="riddle-header">
+                <span class="riddle-kicker" id="riddle-letter-label">Carta I</span>
+                <button type="button" id="close-riddle-btn" class="ghost-action-btn">Cerrar carta</button>
+              </div>
+
+              <div class="riddle-message-box">
+                <p id="riddle-letter-message" class="riddle-letter-text"></p>
+              </div>
+
+              <div class="riddle-game-box" id="riddle-game-box">
+                <p class="riddle-question">¿Quién creés que escribió esta carta?</p>
+                <div id="riddle-options" class="riddle-options" role="radiogroup" aria-label="Opciones de autoría"></div>
+
+                <div class="riddle-actions">
+                  <button type="button" id="submit-guess-btn" class="secondary-cta">Descubrir</button>
+                </div>
+
+                <p id="riddle-feedback" class="riddle-feedback hidden" aria-live="polite"></p>
+              </div>
+
+              <div id="riddle-solved-banner" class="riddle-solved-banner hidden">
+                <span class="solved-kicker">Identidad revelada</span>
+                <p class="solved-author-name" id="riddle-author-revealed"></p>
+              </div>
+            </div>
+
+            <!-- Revelación final cuando las tres cartas fueron descubiertas -->
+            <div id="final-birthday-reveal" class="secret-reveal hidden" aria-live="polite">
+              <div class="secret-inner">
+                <p class="secret-kicker">Las tres cartas han sido reveladas</p>
+                <p class="secret-text" id="secret-text-display"></p>
+                <div class="secret-actions">
+                  <button type="button" id="replay-celebration-btn" class="secondary-cta">
+                    Repetir lluvia de estrellas
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página limpio -->
+    <footer class="site-footer">
+      <p class="footer-note">Hecho con cariño para celebrar un día inolvidable</p>
+      <div class="footer-links">
+        <button type="button" id="footer-confetti-btn" class="footer-link-btn">Lanzar confeti</button>
+        <span aria-hidden="true">·</span>
+        <a href="#bienvenida" class="footer-link-btn">Volver arriba</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>

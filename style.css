@@ -1,0 +1,1991 @@
+/* ==========================================================================
+   Dirección Artística — Dark Fantasy & Dark Academia con Tonos Tierra
+   Paleta: Negro café, Marrón profundo, Tierra, Caramelo, Beige, Crema y Oro
+   ========================================================================== */
+
+:root {
+  /* Paleta solicitada */
+  --espresso: #211C1A;
+  --brown-deep: #3B2D27;
+  --brown-earth: #665044;
+  --caramel: #987B64;
+  --beige-warm: #C5AC91;
+  --cream: #E9DCC8;
+  --cream-light: #F3E9D8;
+  --gold-antique: #D6B879;
+  --champagne: #F2DCA9;
+  --warm-white: #FFF2D9;
+
+  /* Bordes y resplandores */
+  --border-gold-soft: rgba(214, 184, 121, 0.28);
+  --border-gold-strong: rgba(242, 220, 169, 0.52);
+  --border-earth: rgba(152, 123, 100, 0.34);
+
+  --glow-gold: 0 0 22px rgba(242, 220, 169, 0.22), 0 0 6px rgba(214, 184, 121, 0.28);
+  --shadow-dark: 0 24px 56px -18px rgba(12, 9, 8, 0.7), 0 0 28px -12px rgba(214, 184, 121, 0.16);
+  --shadow-parchment: 0 24px 60px -20px rgba(14, 10, 8, 0.65), inset 0 0 42px rgba(152, 123, 100, 0.16);
+
+  /* Tipografías */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Curvas y radios */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card: 18px;
+  --radius-inner: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--cream);
+  background:
+    radial-gradient(960px 640px at 14% 10%, rgba(102, 80, 68, 0.34), transparent 64%),
+    radial-gradient(880px 660px at 86% 22%, rgba(152, 123, 100, 0.22), transparent 62%),
+    radial-gradient(1000px 720px at 50% 60%, rgba(59, 45, 39, 0.68), transparent 72%),
+    radial-gradient(820px 560px at 80% 90%, rgba(214, 184, 121, 0.1), transparent 65%),
+    var(--espresso);
+  line-height: 1.68;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Textura sutil de pergamino / polvo estelar sobre el fondo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Capas Celestiales, Constelaciones, Estrellas Fugaces y Polvo Mágico
+   ========================================================================== */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.celestial-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.constellation-svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 8px rgba(242, 220, 169, 0.28));
+}
+
+.shooting-stars-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 1.8px;
+  background: linear-gradient(90deg, rgba(255, 242, 217, 0) 0%, rgba(242, 220, 169, 0.85) 75%, #FFF2D9 100%);
+  border-radius: 999px;
+  filter: drop-shadow(0 0 6px rgba(242, 220, 169, 0.8));
+  transform-origin: right center;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: shooting-streak var(--streak-dur, 1.5s) cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--warm-white);
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px 2px var(--champagne);
+}
+
+@keyframes shooting-streak {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(24deg) scaleX(0.4);
+  }
+  18% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(380px, 175px, 0) rotate(24deg) scaleX(1.1);
+  }
+}
+
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ambient-particle {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 7px rgba(242, 220, 169, 0.55));
+  animation: ambient-drift var(--duration, 16s) linear infinite;
+}
+
+.ambient-mote {
+  position: absolute;
+  width: var(--mote-size, 3px);
+  height: var(--mote-size, 3px);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--warm-white) 0%, var(--gold-antique) 60%, transparent 100%);
+  box-shadow: 0 0 8px rgba(242, 220, 169, 0.7);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: mote-twinkle var(--duration, 10s) ease-in-out infinite;
+}
+
+.celebration-floater {
+  position: fixed;
+  pointer-events: none;
+  z-index: 65;
+  filter: drop-shadow(0 0 10px rgba(242, 220, 169, 0.65));
+  will-change: transform, opacity;
+  animation: floater-rise var(--rise-duration, 3.8s) var(--ease-settle) forwards;
+}
+
+@keyframes ambient-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.75) rotate(0deg);
+  }
+  20% {
+    opacity: var(--max-opacity, 0.7);
+  }
+  80% {
+    opacity: var(--max-opacity, 0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 26px), -140px, 0) scale(1.08) rotate(var(--spin, 30deg));
+  }
+}
+
+@keyframes mote-twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  50% {
+    opacity: var(--max-opacity, 0.85);
+    transform: translate3d(var(--drift-x, 12px), -22px, 0) scale(1.25);
+  }
+}
+
+@keyframes floater-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(calc(var(--sway-x, 18px) * 0.3), -65px, 0) scale(1.12) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sway-x, 18px), -84vh, 0) scale(0.85) rotate(var(--sway-rot, -22deg));
+  }
+}
+
+/* ==========================================================================
+   Barra de navegación superior (3 zonas limpias)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.9rem clamp(1.25rem, 4vw, 3.5rem);
+  background: rgba(33, 28, 26, 0.84);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-gold-soft);
+  transition: background-color 0.2s var(--ease-settle), box-shadow 0.2s var(--ease-settle);
+}
+
+.site-header.is-scrolled {
+  background: rgba(33, 28, 26, 0.95);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(214, 184, 121, 0.2);
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--champagne);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-shadow: 0 0 14px rgba(242, 220, 169, 0.28);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--cream);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0.25rem 0;
+  transition: color 0.18s var(--ease-settle);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold-antique), var(--champagne), var(--gold-antique));
+  box-shadow: 0 0 8px rgba(242, 220, 169, 0.5);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s var(--ease-settle);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--warm-white);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.music-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  min-height: 40px;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--champagne);
+  background: rgba(59, 45, 39, 0.85);
+  border: 1px solid var(--border-gold-soft);
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.18s var(--ease-settle), background-color 0.18s var(--ease-settle), box-shadow 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle);
+}
+
+.music-button:hover {
+  transform: translateY(-1px);
+  background: var(--brown-deep);
+  border-color: var(--gold-antique);
+  box-shadow: var(--glow-gold);
+}
+
+.music-button[aria-pressed='true'] {
+  color: var(--espresso);
+  background: linear-gradient(135deg, var(--champagne) 0%, var(--gold-antique) 100%);
+  border-color: var(--warm-white);
+  box-shadow: var(--glow-gold);
+}
+
+.music-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Sección 1: Pantalla de Bienvenida (Hero Dark Fantasy)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3.25rem, 7vw, 6rem) clamp(1.25rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.hero-aura {
+  position: absolute;
+  width: min(760px, 92vw);
+  height: min(500px, 68vh);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(214, 184, 121, 0.2) 0%,
+    rgba(152, 123, 100, 0.18) 42%,
+    rgba(33, 28, 26, 0) 74%
+  );
+  filter: blur(34px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.editorial-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--beige-warm);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 7.2vw, 5.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  background: linear-gradient(145deg, #FFF2D9 12%, #F2DCA9 52%, #D6B879 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(214, 184, 121, 0.24));
+}
+
+.hero-subtitle {
+  margin: 1.5rem auto 2.5rem;
+  max-width: 58ch;
+  font-size: clamp(1.02rem, 1.8vw, 1.16rem);
+  color: var(--cream);
+  line-height: 1.75;
+}
+
+.hero-cta-group {
+  display: flex;
+  justify-content: center;
+}
+
+.primary-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 2.1rem;
+  min-height: 48px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--espresso);
+  background: linear-gradient(135deg, var(--warm-white) 0%, var(--champagne) 45%, var(--gold-antique) 100%);
+  border: 1px solid var(--warm-white);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px -10px rgba(214, 184, 121, 0.52), 0 0 22px rgba(242, 220, 169, 0.25);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease-settle), box-shadow 0.2s var(--ease-settle), filter 0.2s var(--ease-settle);
+}
+
+.primary-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px -10px rgba(242, 220, 169, 0.65), 0 0 28px rgba(242, 220, 169, 0.35);
+  filter: brightness(1.04);
+}
+
+.primary-cta:active {
+  transform: translateY(0);
+}
+
+.secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.45rem;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--warm-white);
+  background: linear-gradient(135deg, var(--brown-deep) 0%, var(--brown-earth) 100%);
+  border: 1px solid var(--gold-antique);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s var(--ease-settle), box-shadow 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle);
+}
+
+.secondary-cta:hover {
+  transform: translateY(-1px);
+  border-color: var(--champagne);
+  box-shadow: var(--glow-gold);
+}
+
+.ghost-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.1rem;
+  min-height: 40px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(59, 45, 39, 0.55);
+  border: 1px solid var(--border-gold-soft);
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease-settle), border-color 0.18s var(--ease-settle), transform 0.18s var(--ease-settle), box-shadow 0.18s var(--ease-settle);
+}
+
+.ghost-action-btn:hover {
+  background: var(--brown-deep);
+  border-color: var(--champagne);
+  box-shadow: 0 0 14px rgba(242, 220, 169, 0.18);
+  transform: translateY(-1px);
+}
+
+.hero-ornament {
+  margin-top: 3.5rem;
+}
+
+.ornament-divider {
+  width: min(320px, 82vw);
+  height: 34px;
+  filter: drop-shadow(0 0 10px rgba(242, 220, 169, 0.35));
+}
+
+/* ==========================================================================
+   Estructura compartida de secciones
+   ========================================================================== */
+.section-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 2.5rem;
+}
+
+.section-header-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-antique);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 3.9vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--warm-white);
+  text-wrap: balance;
+}
+
+.section-lead {
+  margin: 0.85rem 0 0;
+  max-width: 60ch;
+  font-size: 0.98rem;
+  color: var(--beige-warm);
+}
+
+/* Animaciones al hacer scroll */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s var(--ease-settle), transform 0.65s var(--ease-settle);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   Sección 2: Carta Especial (Pergamino Crema & Beige con Marco de Libro Antiguo)
+   ========================================================================== */
+.letter-paper {
+  position: relative;
+  padding: clamp(2.2rem, 5.2vw, 4.25rem);
+  color: var(--espresso);
+  background:
+    radial-gradient(640px 380px at 18% 12%, rgba(255, 242, 217, 0.72), transparent 70%),
+    radial-gradient(620px 420px at 88% 86%, rgba(197, 172, 145, 0.45), transparent 70%),
+    linear-gradient(175deg, var(--cream-light) 0%, var(--cream) 56%, #DECBB2 100%);
+  border: 1.5px solid var(--gold-antique);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-parchment);
+}
+
+.letter-inner-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(102, 80, 68, 0.25);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.corner-accent {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--brown-earth);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.corner-accent::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-antique);
+  box-shadow: 0 0 8px rgba(214, 184, 121, 0.8);
+}
+
+.corner-accent.top-left {
+  top: 20px;
+  left: 20px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.corner-accent.top-left::after {
+  top: -3px;
+  left: -3px;
+}
+
+.corner-accent.top-right {
+  top: 20px;
+  right: 20px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.corner-accent.top-right::after {
+  top: -3px;
+  right: -3px;
+}
+
+.corner-accent.bottom-left {
+  bottom: 20px;
+  left: 20px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.corner-accent.bottom-left::after {
+  bottom: -3px;
+  left: -3px;
+}
+
+.corner-accent.bottom-right {
+  bottom: 20px;
+  right: 20px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.corner-accent.bottom-right::after {
+  bottom: -3px;
+  right: -3px;
+}
+
+.letter-topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(102, 80, 68, 0.25);
+}
+
+.letter-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.letter-salutation {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--espresso);
+}
+
+.letter-date-note {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--brown-earth);
+}
+
+/* Botón fantasma adaptado al pergamino claro */
+.letter-paper .ghost-action-btn {
+  color: var(--espresso);
+  background: rgba(255, 242, 217, 0.65);
+  border-color: rgba(102, 80, 68, 0.35);
+}
+
+.letter-paper .ghost-action-btn:hover {
+  background: var(--warm-white);
+  border-color: var(--brown-deep);
+}
+
+.letter-body {
+  position: relative;
+  z-index: 1;
+  max-width: 68ch;
+}
+
+.letter-paragraph {
+  margin: 0 0 1.35rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--espresso);
+}
+
+.reveal-text {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.6s var(--ease-settle), transform 0.6s var(--ease-settle);
+}
+
+.reveal-text.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.letter-signature {
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed rgba(102, 80, 68, 0.35);
+}
+
+.signature-closing {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--brown-deep);
+}
+
+.signature-name {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--brown-earth);
+}
+
+/* Editor de carta sobre pergamino */
+.letter-editor {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--brown-deep);
+}
+
+.editor-field input,
+.editor-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--espresso);
+  background: rgba(255, 242, 217, 0.78);
+  border: 1px solid rgba(102, 80, 68, 0.35);
+  border-radius: 10px;
+  transition: border-color 0.18s var(--ease-settle);
+}
+
+.editor-field input:focus,
+.editor-field textarea:focus {
+  outline: none;
+  border-color: var(--brown-deep);
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Controles segmentados (usados en el reloj de celebración)
+   ========================================================================== */
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: rgba(59, 45, 39, 0.85);
+  border: 1px solid var(--border-gold-soft);
+  border-radius: 12px;
+}
+
+.segment-btn {
+  padding: 0.5rem 1rem;
+  min-height: 36px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--beige-warm);
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease-settle), color 0.18s var(--ease-settle), box-shadow 0.18s var(--ease-settle);
+}
+
+.segment-btn.is-active {
+  color: var(--espresso);
+  background: linear-gradient(135deg, var(--champagne) 0%, var(--gold-antique) 100%);
+  box-shadow: 0 0 14px rgba(242, 220, 169, 0.28);
+}
+
+/* ==========================================================================
+   Sección 3: Fotografía Única y Recuerdos (Marco Antiguo + Brillo Champagne)
+   ========================================================================== */
+.memory-portrait-section {
+  text-align: center;
+}
+
+.portrait-section-header {
+  margin: 0 auto 2.75rem;
+  text-align: center;
+}
+
+.portrait-stage {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portrait-sparkles {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: min(440px, 94vw);
+  height: 500px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portrait-orbit-star {
+  position: absolute;
+  color: var(--champagne);
+  filter: drop-shadow(0 0 10px rgba(242, 220, 169, 0.85));
+  animation: portrait-star-float 5.5s ease-in-out infinite;
+}
+
+.portrait-orbit-star.star-tl {
+  top: 6%;
+  left: 2%;
+  animation-delay: 0s;
+}
+
+.portrait-orbit-star.star-tr {
+  top: 16%;
+  right: 3%;
+  color: var(--gold-antique);
+  animation-delay: -1.8s;
+}
+
+.portrait-orbit-star.star-bl {
+  bottom: 18%;
+  left: 0%;
+  color: var(--gold-antique);
+  animation-delay: -3.2s;
+}
+
+.portrait-orbit-star.star-br {
+  bottom: 8%;
+  right: 2%;
+  animation-delay: -2.4s;
+}
+
+.portrait-dust-particle {
+  position: absolute;
+  width: var(--p-size, 4px);
+  height: var(--p-size, 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--warm-white) 0%, var(--champagne) 55%, transparent 100%);
+  box-shadow: 0 0 10px rgba(242, 220, 169, 0.85);
+  animation: portrait-dust-float var(--p-dur, 7s) ease-in-out infinite;
+}
+
+@keyframes portrait-star-float {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: translate3d(0, 0, 0) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.14);
+  }
+}
+
+@keyframes portrait-dust-float {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate3d(0, 6px, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(var(--p-dx, 8px), -14px, 0) scale(1.25);
+  }
+}
+
+.vintage-portrait-frame {
+  position: relative;
+  z-index: 1;
+  width: min(360px, 86vw);
+  margin: 0;
+  padding: 15px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(242, 220, 169, 0.14), transparent 65%),
+    linear-gradient(160deg, #3B2D27 0%, #2B211D 55%, #211C1A 100%);
+  border: 1px solid rgba(242, 220, 169, 0.72);
+  border-radius: 20px;
+  box-shadow:
+    0 28px 66px -18px rgba(8, 6, 5, 0.85),
+    0 0 42px -6px rgba(242, 220, 169, 0.24),
+    inset 0 0 0 1px rgba(214, 184, 121, 0.22);
+  transition: transform 0.35s var(--ease-settle), box-shadow 0.35s var(--ease-settle);
+}
+
+.vintage-portrait-frame:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 34px 74px -18px rgba(8, 6, 5, 0.9),
+    0 0 54px -4px rgba(242, 220, 169, 0.34),
+    inset 0 0 0 1px rgba(242, 220, 169, 0.38);
+}
+
+.portrait-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--champagne);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.portrait-corner.top-left {
+  top: 8px;
+  left: 8px;
+  border-width: 1.5px 0 0 1.5px;
+  border-top-left-radius: 8px;
+}
+
+.portrait-corner.top-right {
+  top: 8px;
+  right: 8px;
+  border-width: 1.5px 1.5px 0 0;
+  border-top-right-radius: 8px;
+}
+
+.portrait-corner.bottom-left {
+  bottom: 8px;
+  left: 8px;
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: 8px;
+}
+
+.portrait-corner.bottom-right {
+  bottom: 8px;
+  right: 8px;
+  border-width: 0 1.5px 1.5px 0;
+  border-bottom-right-radius: 8px;
+}
+
+.portrait-mat {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(242, 220, 169, 0.45);
+  background:
+    radial-gradient(circle at 50% 34%, #F6ECDA 0%, #E3D2BA 54%, #B79B7A 100%);
+  box-shadow: inset 0 0 36px rgba(59, 45, 39, 0.28);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border-radius: 13px;
+  transition: transform 0.55s var(--ease-settle);
+}
+
+.vintage-portrait-frame:hover .portrait-img {
+  transform: scale(1.025);
+}
+
+.portrait-replace-btn {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.42rem 0.85rem;
+  min-height: 36px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--warm-white);
+  background: rgba(33, 28, 26, 0.82);
+  border: 1px solid rgba(242, 220, 169, 0.55);
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.22s var(--ease-settle), background-color 0.18s var(--ease-settle);
+}
+
+.portrait-mat:hover .portrait-replace-btn,
+.portrait-mat:focus-within .portrait-replace-btn {
+  opacity: 1;
+}
+
+.portrait-replace-btn:hover {
+  background: var(--espresso);
+  border-color: var(--champagne);
+}
+
+.portrait-quote {
+  position: relative;
+  z-index: 1;
+  margin: 2.15rem auto 0;
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 2.5vw, 1.9rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.44;
+  color: var(--champagne);
+  text-wrap: balance;
+  text-shadow: 0 0 18px rgba(242, 220, 169, 0.24);
+}
+
+/* ==========================================================================
+   Sección 4: Reloj Astronómico de Celebración (Contraste Beige & Crema)
+   ========================================================================== */
+.clock-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(2.1rem, 4.5vw, 3.6rem);
+  color: var(--espresso);
+  background:
+    radial-gradient(520px 320px at 14% 20%, rgba(255, 242, 217, 0.7), transparent 70%),
+    linear-gradient(170deg, var(--cream-light) 0%, var(--cream) 52%, var(--beige-warm) 100%);
+  border: 1.5px solid var(--gold-antique);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-parchment);
+}
+
+.clock-layout .section-kicker {
+  color: var(--brown-earth);
+}
+
+.clock-layout .section-title {
+  color: var(--espresso);
+}
+
+.clock-layout .segmented-control {
+  background: rgba(59, 45, 39, 0.12);
+  border-color: rgba(102, 80, 68, 0.3);
+}
+
+.clock-layout .segment-btn {
+  color: var(--brown-deep);
+}
+
+.clock-layout .segment-btn.is-active {
+  color: var(--warm-white);
+  background: var(--brown-deep);
+  box-shadow: 0 4px 12px rgba(33, 28, 26, 0.25);
+}
+
+.analog-clock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.clock-face {
+  width: min(280px, 100%);
+  aspect-ratio: 1 / 1;
+}
+
+.clock-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 16px 32px rgba(33, 28, 26, 0.35)) drop-shadow(0 0 18px rgba(214, 184, 121, 0.24));
+}
+
+.clock-dial-caption {
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  fill: var(--champagne);
+}
+
+.clock-time-readout {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brown-deep);
+}
+
+.clock-description {
+  margin: 0.85rem 0 1.5rem;
+  color: var(--brown-deep);
+  max-width: 54ch;
+}
+
+.clock-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.date-picker-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brown-deep);
+}
+
+.date-picker-field input {
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--espresso);
+  background: var(--warm-white);
+  border: 1px solid rgba(102, 80, 68, 0.4);
+  border-radius: 8px;
+}
+
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.counter-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.2rem 0.75rem;
+  background: linear-gradient(180deg, var(--brown-deep) 0%, var(--espresso) 100%);
+  border: 1px solid var(--gold-antique);
+  border-radius: 14px;
+  box-shadow: 0 12px 24px -14px rgba(14, 10, 8, 0.75), inset 0 1px 0 rgba(242, 220, 169, 0.25);
+}
+
+.counter-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--champagne);
+  text-shadow: 0 0 14px rgba(242, 220, 169, 0.32);
+}
+
+.counter-label {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--beige-warm);
+}
+
+/* ==========================================================================
+   Sección 5: Sorpresa Final (Santuario Dorado)
+   ========================================================================== */
+.finale-section {
+  padding-bottom: clamp(4.5rem, 8vw, 7rem);
+}
+
+.finale-card {
+  position: relative;
+  text-align: center;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 3rem);
+  background:
+    radial-gradient(620px 260px at 50% 0%, rgba(214, 184, 121, 0.2), transparent 70%),
+    radial-gradient(620px 260px at 50% 100%, rgba(152, 123, 100, 0.22), transparent 70%),
+    linear-gradient(175deg, rgba(59, 45, 39, 0.94) 0%, rgba(33, 28, 26, 0.98) 100%);
+  border: 1px solid var(--border-gold-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-dark), 0 0 38px -14px rgba(242, 220, 169, 0.22);
+}
+
+.finale-lead {
+  margin: 0.95rem auto 2rem;
+  max-width: 54ch;
+  color: var(--cream);
+}
+
+.finale-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* Editor de las 3 cartas misteriosas */
+.mystery-editor {
+  margin-top: 2rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  text-align: left;
+  color: var(--espresso);
+  background:
+    radial-gradient(520px 260px at 10% 0%, rgba(255, 242, 217, 0.7), transparent 70%),
+    linear-gradient(175deg, var(--cream-light) 0%, var(--cream) 100%);
+  border: 1.5px solid var(--gold-antique);
+  border-radius: 16px;
+  box-shadow: var(--shadow-parchment);
+}
+
+.mystery-editor-header {
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(102, 80, 68, 0.24);
+}
+
+.mystery-editor-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.mystery-editor-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--brown-deep);
+}
+
+.mystery-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.mystery-editor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(255, 242, 217, 0.56);
+  border: 1px solid rgba(102, 80, 68, 0.28);
+  border-radius: 12px;
+}
+
+.mystery-editor-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+}
+
+.mystery-editor-card .editor-field select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--espresso);
+  background: rgba(255, 242, 217, 0.9);
+  border: 1px solid rgba(102, 80, 68, 0.35);
+  border-radius: 10px;
+}
+
+.mystery-final-field {
+  margin-bottom: 1.2rem;
+}
+
+/* Escenario de los tres sobres misteriosos */
+.mystery-stage {
+  position: relative;
+  margin-top: 2.5rem;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s var(--ease-settle), transform 0.6s var(--ease-settle);
+}
+
+.mystery-stage.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.envelopes-sparkles {
+  position: absolute;
+  inset: -16px -12px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.envelope-sparkle-dot {
+  position: absolute;
+  width: var(--s-size, 4px);
+  height: var(--s-size, 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--warm-white) 0%, var(--champagne) 60%, transparent 100%);
+  box-shadow: 0 0 10px rgba(242, 220, 169, 0.85);
+  animation: portrait-dust-float var(--s-dur, 6.5s) ease-in-out infinite;
+}
+
+.mystery-progress-bar {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1.65rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--champagne);
+}
+
+.envelopes-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.envelope-slot {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.96);
+  transition: opacity 0.6s var(--ease-settle), transform 0.6s var(--ease-settle);
+}
+
+.mystery-stage.is-revealed .envelope-slot:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.mystery-stage.is-revealed .envelope-slot:nth-child(2) {
+  transition-delay: 0.18s;
+}
+
+.mystery-stage.is-revealed .envelope-slot:nth-child(3) {
+  transition-delay: 0.31s;
+}
+
+.mystery-stage.is-revealed .envelope-slot {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.envelope-card {
+  position: relative;
+  width: 100%;
+  min-height: 230px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  perspective: 960px;
+  cursor: pointer;
+  color: var(--espresso);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 242, 217, 0.72), transparent 68%),
+    linear-gradient(165deg, #EFE3D0 0%, #E0CEB3 52%, #C9B08E 100%);
+  border: 1.5px solid rgba(214, 184, 121, 0.85);
+  border-radius: 14px;
+  box-shadow:
+    0 20px 44px -18px rgba(8, 6, 5, 0.85),
+    0 0 26px -8px rgba(242, 220, 169, 0.25),
+    inset 0 0 24px rgba(102, 80, 68, 0.18);
+  transition: transform 0.28s var(--ease-settle), box-shadow 0.28s var(--ease-settle), border-color 0.28s var(--ease-settle);
+}
+
+.envelope-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--warm-white);
+  box-shadow:
+    0 26px 52px -16px rgba(8, 6, 5, 0.9),
+    0 0 34px rgba(242, 220, 169, 0.38),
+    inset 0 0 24px rgba(102, 80, 68, 0.16);
+}
+
+.envelope-card.is-active {
+  border-color: var(--warm-white);
+  box-shadow:
+    0 26px 52px -16px rgba(8, 6, 5, 0.9),
+    0 0 40px rgba(242, 220, 169, 0.45);
+}
+
+.envelope-card.is-solved {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 242, 217, 0.86), transparent 70%),
+    linear-gradient(165deg, #F5EADA 0%, #EAD8BB 55%, #D6B879 100%);
+}
+
+/* Detalles ornamentales en las esquinas del sobre */
+.envelope-ornament {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(102, 80, 68, 0.48);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.envelope-ornament.tl {
+  top: 9px;
+  left: 9px;
+  border-width: 1.2px 0 0 1.2px;
+}
+
+.envelope-ornament.tr {
+  top: 9px;
+  right: 9px;
+  border-width: 1.2px 1.2px 0 0;
+}
+
+.envelope-ornament.bl {
+  bottom: 9px;
+  left: 9px;
+  border-width: 0 0 1.2px 1.2px;
+}
+
+.envelope-ornament.br {
+  bottom: 9px;
+  right: 9px;
+  border-width: 0 1.2px 1.2px 0;
+}
+
+/* Bolsillo inferior del sobre */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  background:
+    linear-gradient(150deg, rgba(152, 123, 100, 0.16) 0%, transparent 45%),
+    linear-gradient(210deg, rgba(152, 123, 100, 0.16) 0%, transparent 45%);
+  border-top: 1px solid rgba(102, 80, 68, 0.15);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Hoja de pergamino que asoma al abrirse el sobre */
+.envelope-letter-peek {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 24px;
+  height: 92px;
+  background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream-light) 100%);
+  border: 1px solid rgba(214, 184, 121, 0.65);
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: 0 -4px 14px rgba(59, 45, 39, 0.18);
+  transform: translateY(16px);
+  opacity: 0;
+  z-index: 1;
+  transition: transform 0.55s var(--ease-settle) 0.12s, opacity 0.4s var(--ease-settle) 0.12s;
+  pointer-events: none;
+}
+
+.envelope-card.is-open .envelope-letter-peek,
+.envelope-card.is-solved .envelope-letter-peek {
+  transform: translateY(-18px);
+  opacity: 1;
+}
+
+/* Solapa triangular 3D del sobre */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 122px;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  z-index: 5;
+  transition: transform 0.62s var(--ease-settle);
+  pointer-events: none;
+}
+
+.envelope-flap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #E7D6BC 0%, #D5BC99 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 94%);
+  border-top-left-radius: 13px;
+  border-top-right-radius: 13px;
+  box-shadow: 0 8px 18px rgba(59, 45, 39, 0.24);
+}
+
+.envelope-card.is-open .envelope-flap,
+.envelope-card.is-solved .envelope-flap {
+  transform: rotateX(176deg);
+  z-index: 1;
+}
+
+/* Sello de lacre dorado */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  width: 48px;
+  height: 48px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 32% 30%, #FFF2D9 0%, #E7C97E 32%, #C9A24E 72%, #8A6A35 100%);
+  border: 1.5px solid rgba(255, 242, 217, 0.72);
+  box-shadow:
+    0 6px 14px rgba(33, 28, 26, 0.42),
+    0 0 18px rgba(242, 220, 169, 0.55),
+    inset 0 0 0 4px rgba(102, 80, 68, 0.22);
+  transition: transform 0.35s var(--ease-settle), opacity 0.35s var(--ease-settle);
+}
+
+.wax-seal-glyph {
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--brown-deep);
+  text-shadow: 0 1px 0 rgba(255, 242, 217, 0.6);
+}
+
+.envelope-card:hover .wax-seal {
+  transform: translateX(-50%) scale(1.06);
+}
+
+.envelope-card.is-open .wax-seal,
+.envelope-card.is-solved .wax-seal {
+  opacity: 0.25;
+}
+
+.envelope-front-label {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 4.5rem;
+}
+
+.envelope-numeral {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.envelope-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brown-earth);
+}
+
+/* Pergamino abierto de la carta activa + adivinanza */
+.riddle-parchment {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 2.25rem auto 0;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  text-align: left;
+  color: var(--espresso);
+  background:
+    radial-gradient(560px 260px at 15% 0%, rgba(255, 242, 217, 0.78), transparent 70%),
+    linear-gradient(175deg, var(--cream-light) 0%, var(--cream) 60%, #E1CEB3 100%);
+  border: 1.5px solid var(--gold-antique);
+  border-radius: 18px;
+  box-shadow: var(--shadow-parchment), 0 0 36px rgba(242, 220, 169, 0.18);
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.98);
+  transition: opacity 0.45s var(--ease-settle), transform 0.45s var(--ease-settle);
+}
+
+.riddle-parchment.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.riddle-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(102, 80, 68, 0.24);
+}
+
+.riddle-kicker {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.riddle-parchment .ghost-action-btn {
+  color: var(--espresso);
+  background: rgba(255, 242, 217, 0.68);
+  border-color: rgba(102, 80, 68, 0.35);
+}
+
+.riddle-parchment .ghost-action-btn:hover {
+  background: var(--warm-white);
+  border-color: var(--brown-deep);
+}
+
+.riddle-message-box {
+  margin-bottom: 1.8rem;
+}
+
+.riddle-letter-text {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  color: var(--espresso);
+}
+
+.riddle-game-box {
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgba(102, 80, 68, 0.34);
+}
+
+.riddle-question {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+}
+
+.riddle-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.riddle-option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1rem;
+  min-height: 46px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--espresso);
+  background: rgba(255, 242, 217, 0.72);
+  border: 1.5px solid rgba(102, 80, 68, 0.32);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-settle), background-color 0.16s var(--ease-settle), border-color 0.16s var(--ease-settle), box-shadow 0.16s var(--ease-settle);
+}
+
+.riddle-option-btn:hover {
+  transform: translateY(-1px);
+  background: var(--warm-white);
+  border-color: var(--brown-earth);
+}
+
+.riddle-option-btn.is-selected {
+  color: var(--warm-white);
+  background: linear-gradient(135deg, var(--brown-deep) 0%, var(--brown-earth) 100%);
+  border-color: var(--gold-antique);
+  box-shadow: 0 8px 18px -10px rgba(33, 28, 26, 0.65);
+}
+
+.riddle-actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.riddle-feedback {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.riddle-feedback.is-error {
+  color: #5C2824;
+  background: rgba(152, 123, 100, 0.18);
+  border: 1px solid rgba(102, 80, 68, 0.35);
+  animation: gentle-shake 0.36s ease-in-out;
+}
+
+.riddle-feedback.is-success {
+  color: var(--espresso);
+  background: rgba(214, 184, 121, 0.28);
+  border: 1px solid var(--gold-antique);
+}
+
+@keyframes gentle-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.riddle-solved-banner {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  text-align: center;
+  background: rgba(255, 242, 217, 0.72);
+  border: 1px solid var(--gold-antique);
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(214, 184, 121, 0.25);
+}
+
+.solved-kicker {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brown-earth);
+}
+
+.solved-author-name {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--espresso);
+}
+
+/* Mensaje final tras descubrir las tres cartas */
+.secret-reveal {
+  margin-top: 2.5rem;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.98);
+  transition: opacity 0.55s var(--ease-settle), transform 0.55s var(--ease-settle);
+}
+
+.secret-reveal.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.secret-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.25rem;
+  color: var(--espresso);
+  background:
+    radial-gradient(480px 220px at 50% 0%, rgba(255, 242, 217, 0.85), transparent 70%),
+    linear-gradient(160deg, var(--cream-light) 0%, var(--cream) 100%);
+  border: 1.5px solid var(--champagne);
+  border-radius: 16px;
+  box-shadow: 0 0 38px rgba(242, 220, 169, 0.3);
+}
+
+.secret-kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--brown-earth);
+}
+
+.secret-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 1.92rem);
+  font-weight: 600;
+  line-height: 1.44;
+  color: var(--espresso);
+}
+
+.secret-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Pie de página
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 4vw, 2.5rem) 3rem;
+  border-top: 1px solid var(--border-gold-soft);
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--beige-warm);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--caramel);
+}
+
+.footer-link-btn {
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--champagne);
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer-link-btn:hover {
+  color: var(--warm-white);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Diseño Responsivo (Tablets y Celulares)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .clock-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .clock-description {
+    margin-inline: auto;
+  }
+
+  .clock-mode-bar {
+    justify-content: center;
+  }
+
+  .mystery-editor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .main-nav {
+    display: none;
+  }
+
+  .site-header {
+    padding: 0.75rem 1.1rem;
+    gap: 1rem;
+  }
+
+  .editor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait-replace-btn {
+    opacity: 0.92;
+  }
+
+  .counter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .envelopes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ambient-particle,
+  .ambient-mote,
+  .shooting-star,
+  .celebration-floater,
+  .portrait-orbit-star,
+  .portrait-dust-particle,
+  .envelope-sparkle-dot {
+    animation: none !important;
+  }
+
+  .ambient-particle,
+  .ambient-mote,
+  .shooting-star,
+  .celebration-floater {
+    display: none;
+  }
+
+  .reveal-on-scroll,
+  .reveal-text,
+  .secret-reveal,
+  .mystery-stage,
+  .envelope-slot,
+  .riddle-parchment {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
