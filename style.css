@@ -1307,8 +1307,8 @@ body::before {
 
 .mystery-editor-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
   margin-bottom: 1.25rem;
 }
 
@@ -1391,8 +1391,10 @@ body::before {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  max-width: 680px;
+  margin: 0 auto;
   align-items: stretch;
 }
 
@@ -1403,15 +1405,11 @@ body::before {
 }
 
 .mystery-stage.is-revealed .envelope-slot:nth-child(1) {
-  transition-delay: 0.05s;
+  transition-delay: 0.06s;
 }
 
 .mystery-stage.is-revealed .envelope-slot:nth-child(2) {
-  transition-delay: 0.18s;
-}
-
-.mystery-stage.is-revealed .envelope-slot:nth-child(3) {
-  transition-delay: 0.31s;
+  transition-delay: 0.2s;
 }
 
 .mystery-stage.is-revealed .envelope-slot {
@@ -1844,17 +1842,118 @@ body::before {
   color: var(--brown-earth);
 }
 
+/* Ilustración de estrella dorada brillante y partículas luminosas en el cierre */
+.final-star-emblem {
+  position: relative;
+  width: 94px;
+  height: 74px;
+  margin: 0.35rem auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.final-star-halo {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 220, 169, 0.58) 0%, rgba(214, 184, 121, 0.18) 55%, transparent 75%);
+  animation: star-halo-pulse 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.final-star-svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 14px rgba(214, 184, 121, 0.72));
+  animation: star-emblem-float 4.2s ease-in-out infinite;
+}
+
+.final-star-mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--warm-white) 0%, var(--gold-antique) 65%, transparent 100%);
+  box-shadow: 0 0 8px rgba(242, 220, 169, 0.9);
+  animation: final-mote-twinkle 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.final-star-mote.mote-1 {
+  top: 6px;
+  left: 10px;
+  animation-delay: 0s;
+}
+
+.final-star-mote.mote-2 {
+  top: 10px;
+  right: 8px;
+  animation-delay: -0.9s;
+}
+
+.final-star-mote.mote-3 {
+  bottom: 8px;
+  left: 16px;
+  width: 4px;
+  height: 4px;
+  animation-delay: -1.7s;
+}
+
+.final-star-mote.mote-4 {
+  bottom: 6px;
+  right: 14px;
+  width: 4px;
+  height: 4px;
+  animation-delay: -2.4s;
+}
+
+@keyframes star-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes star-emblem-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.05);
+  }
+}
+
+@keyframes final-mote-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
 .secret-text {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.6vw, 1.92rem);
+  font-size: clamp(1.38rem, 2.5vw, 1.85rem);
   font-weight: 600;
-  line-height: 1.44;
+  line-height: 1.48;
   color: var(--espresso);
 }
 
 .secret-actions {
-  margin-top: 1.5rem;
+  margin-top: 1.65rem;
   display: flex;
   justify-content: center;
 }
@@ -1967,7 +2066,10 @@ body::before {
   .celebration-floater,
   .portrait-orbit-star,
   .portrait-dust-particle,
-  .envelope-sparkle-dot {
+  .envelope-sparkle-dot,
+  .final-star-halo,
+  .final-star-svg,
+  .final-star-mote {
     animation: none !important;
   }
 

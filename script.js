@@ -21,13 +21,13 @@ const DEFAULT_LETTER = {
 };
 
 /**
- * CONFIGURACIÓN EDITABLE DE LAS TRES CARTAS MISTERIOSAS
+ * CONFIGURACIÓN EDITABLE DE LAS DOS CARTAS MISTERIOSAS
  * Puedes editar aquí directamente (o desde el botón "Personalizar cartas y respuestas" en la página):
  * - message: contenido de la carta
  * - author: nombre real de quien escribió la carta (se revela al acertar)
  * - options: posibles respuestas para la adivinanza
  * - correctIndex: índice (0, 1, 2...) de la opción correcta dentro de "options"
- * - finalMessage: mensaje final de cumpleaños tras resolver las tres cartas
+ * - finalMessage: mensaje final de cumpleaños tras resolver las dos cartas
  */
 const DEFAULT_MYSTERY_CONFIG = {
   letters: [
@@ -38,8 +38,7 @@ const DEFAULT_MYSTERY_CONFIG = {
       author: '[Nombre editable — Autor/a 1]',
       options: [
         '[Nombre editable — Autor/a 1]',
-        '[Opción editable B]',
-        '[Opción editable C]'
+        '[Opción editable B]'
       ],
       correctIndex: 0
     },
@@ -50,26 +49,13 @@ const DEFAULT_MYSTERY_CONFIG = {
       author: '[Nombre editable — Autor/a 2]',
       options: [
         '[Opción editable A]',
-        '[Nombre editable — Autor/a 2]',
-        '[Opción editable C]'
+        '[Nombre editable — Autor/a 2]'
       ],
       correctIndex: 1
-    },
-    {
-      label: 'Carta III · ✧',
-      message:
-        '[Texto de ejemplo editable — Carta 3]\n\nEscribe aquí el tercer mensaje de cumpleaños reservado para cerrar el juego de adivinanzas.',
-      author: '[Nombre editable — Autor/a 3]',
-      options: [
-        '[Opción editable A]',
-        '[Opción editable B]',
-        '[Nombre editable — Autor/a 3]'
-      ],
-      correctIndex: 2
     }
   ],
   finalMessage:
-    '[Mensaje final editable] ¡Feliz cumpleaños! Que este nuevo año de vida esté colmado de magia, estrellas doradas y momentos inolvidables junto a todas las personas que te quieren.'
+    'Y si algo quiero que te lleves de este día, es que nunca te falten motivos para sonreír, personas que te quieran y momentos que se conviertan en recuerdos inolvidables.'
 };
 
 const prefersReducedMotion = () =>
@@ -811,7 +797,7 @@ function initCelebrationClock() {
 }
 
 /* ==========================================================================
-   7. Sorpresa Final: Tres Cartas Misteriosas y Juego de Adivinanzas
+   7. Sorpresa Final: Dos Cartas Misteriosas y Juego de Adivinanzas
    ========================================================================== */
 function initFinaleSection() {
   const revealBtn = document.getElementById('reveal-secret-btn');
@@ -834,7 +820,7 @@ function initFinaleSection() {
 
   const finalRevealBox = document.getElementById('final-birthday-reveal');
   const secretTextDisplay = document.getElementById('secret-text-display');
-  const replayBtn = document.getElementById('replay-celebration-btn');
+  const backToCoverBtn = document.getElementById('back-to-cover-btn');
 
   // Elementos del editor de cartas misteriosas
   const toggleEditorBtn = document.getElementById('toggle-mystery-editor-btn');
@@ -873,37 +859,76 @@ function initFinaleSection() {
       const raw = localStorage.getItem(STORAGE_KEY_MYSTERY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.letters) && parsed.letters.length === 3) {
-          return {
-            letters: parsed.letters.map(
-              /**
-               * @param {any} item
-               * @param {number} idx
-               * @returns {MysteryLetter}
-               */
-              (item, idx) => {
-                const fallback = DEFAULT_MYSTERY_CONFIG.letters[idx];
-                const options =
-                  Array.isArray(item.options) && item.options.length >= 2
-                    ? item.options.map(/** @param {unknown} o */ (o) => String(o))
-                    : [...fallback.options];
-                const correctIndex =
-                  typeof item.correctIndex === 'number' &&
-                  item.correctIndex >= 0 &&
-                  item.correctIndex < options.length
-                    ? item.correctIndex
-                    : 0;
-                return {
-                  label: fallback.label,
-                  message: String(item.message || fallback.message),
-                  author: String(item.author || fallback.author),
-                  options,
-                  correctIndex
-                };
+        if (parsed && Array.isArray(parsed.letters) && parsed.letters.length >= 2) {
+          const savedFinal =
+            typeof parsed.finalMessage === 'string' &&
+            parsed.finalMessage.trim() &&
+            !parsed.finalMessage.startsWith('[Mensaje final editable]')
+              ? parsed.finalMessage
+              : DEFAULT_MYSTERY_CONFIG.finalMessage;
+
+          let needsMigrationSave = !parsed.optionsReducedV2;
+          const letters = DEFAULT_MYSTERY_CONFIG.letters.map((fallback, idx) => {
+            /** @type {any} */
+            const item = parsed.letters[idx] || {};
+            const rawOptions =
+              Array.isArray(item.options) && item.options.length >= 2
+                ? item.options.map(/** @param {unknown} o */ (o) => String(o))
+                : [...fallback.options];
+
+            let correctIndex =
+              typeof item.correctIndex === 'number' &&
+              item.correctIndex >= 0 &&
+              item.correctIndex < rawOptions.length
+                ? item.correctIndex
+                : fallback.correctIndex;
+
+            let options = rawOptions;
+            if (!parsed.optionsReducedV2 && rawOptions.length > 2) {
+              const removeIdx =
+                correctIndex === rawOptions.length - 1
+                  ? rawOptions.length - 2
+                  : rawOptions.length - 1;
+              options = rawOptions.filter(
+                /** @param {string} _ @param {number} optIdx */
+                (_, optIdx) => optIdx !== removeIdx
+              );
+              if (removeIdx < correctIndex) {
+                correctIndex -= 1;
               }
-            ),
-            finalMessage: String(parsed.finalMessage || DEFAULT_MYSTERY_CONFIG.finalMessage)
+              needsMigrationSave = true;
+            }
+
+            if (correctIndex >= options.length) {
+              correctIndex = 0;
+            }
+
+            return {
+              label: fallback.label,
+              message: String(item.message || fallback.message),
+              author: String(item.author || fallback.author),
+              options,
+              correctIndex
+            };
+          });
+
+          const migratedConfig = {
+            letters,
+            finalMessage: savedFinal
           };
+
+          if (needsMigrationSave) {
+            try {
+              localStorage.setItem(
+                STORAGE_KEY_MYSTERY,
+                JSON.stringify({ ...migratedConfig, optionsReducedV2: true })
+              );
+            } catch {
+              // Ignorar si excede cuota
+            }
+          }
+
+          return migratedConfig;
         }
       }
     } catch {
@@ -918,7 +943,7 @@ function initFinaleSection() {
   let activeLetterIndex = -1;
   let selectedOptionIndex = -1;
   let finaleTriggered = false;
-  const solvedFlags = [false, false, false];
+  const solvedFlags = [false, false];
 
   // Partículas mágicas doradas alrededor de los sobres
   if (sparklesContainer && !prefersReducedMotion()) {
@@ -970,9 +995,9 @@ function initFinaleSection() {
     const solvedCount = solvedFlags.filter(Boolean).length;
     if (progressText) {
       progressText.textContent =
-        solvedCount === 3
-          ? '¡Descubriste las 3 cartas! ✨'
-          : `Cartas descubiertas: ${solvedCount} de 3`;
+        solvedCount === 2
+          ? '¡Descubriste las 2 cartas! ✨'
+          : `Cartas descubiertas: ${solvedCount} de 2`;
     }
 
     envelopeCards.forEach((btn, idx) => {
@@ -1087,7 +1112,7 @@ function initFinaleSection() {
     }
   }
 
-  // Botón principal para revelar los 3 sobres cerrados
+  // Botón principal para revelar los 2 sobres cerrados
   if (revealBtn && mysteryStage) {
     revealBtn.addEventListener('click', () => {
       stageRevealed = !stageRevealed;
@@ -1107,7 +1132,7 @@ function initFinaleSection() {
         syncEnvelopeUI();
       } else {
         mysteryStage.classList.remove('is-revealed');
-        if (revealLabel) revealLabel.textContent = 'Descubrir las tres cartas';
+        if (revealLabel) revealLabel.textContent = 'Descubrir las dos cartas';
         window.setTimeout(() => {
           mysteryStage.classList.add('hidden');
         }, 350);
@@ -1171,10 +1196,29 @@ function initFinaleSection() {
     }
   });
 
-  replayBtn?.addEventListener('click', triggerStarRainFinale);
+  backToCoverBtn?.addEventListener('click', () => {
+    const coverSection = document.getElementById('bienvenida');
+    if (coverSection) {
+      coverSection.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+
+    window.setTimeout(() => {
+      ConfettiEngine.burst({
+        count: 90,
+        originX: window.innerWidth * 0.5,
+        originY: window.innerHeight * 0.42,
+        velocity: 12
+      });
+      spawnCelebrationFloaters(14);
+      spawnShootingStar();
+      MusicBox.playSparkleChord();
+    }, 360);
+  });
 
   // ========================================================================
-  // Editor visual para personalizar las 3 cartas, opciones y respuestas
+  // Editor visual para personalizar las 2 cartas, opciones y respuestas
   // ========================================================================
   function renderMysteryEditor() {
     if (!editorCardsHost) return;
@@ -1195,7 +1239,7 @@ function initFinaleSection() {
         </label>
         <label class="editor-field">
           <span>Opciones de respuesta (una por línea)</span>
-          <textarea data-edit-options="${idx}" rows="3"></textarea>
+          <textarea data-edit-options="${idx}" rows="2"></textarea>
         </label>
         <label class="editor-field">
           <span>Respuesta correcta</span>
@@ -1301,7 +1345,10 @@ function initFinaleSection() {
     };
 
     try {
-      localStorage.setItem(STORAGE_KEY_MYSTERY, JSON.stringify(mysteryConfig));
+      localStorage.setItem(
+        STORAGE_KEY_MYSTERY,
+        JSON.stringify({ ...mysteryConfig, optionsReducedV2: true })
+      );
     } catch {
       // Ignorar errores de cuota
     }
@@ -1309,7 +1356,6 @@ function initFinaleSection() {
     // Reiniciar estado del juego para reflejar las nuevas preguntas/respuestas
     solvedFlags[0] = false;
     solvedFlags[1] = false;
-    solvedFlags[2] = false;
     finaleTriggered = false;
     finalRevealBox?.classList.remove('is-open');
     finalRevealBox?.classList.add('hidden');
@@ -1332,7 +1378,6 @@ function initFinaleSection() {
     mysteryConfig = cloneDefaultMystery();
     solvedFlags[0] = false;
     solvedFlags[1] = false;
-    solvedFlags[2] = false;
     finaleTriggered = false;
     finalRevealBox?.classList.remove('is-open');
     finalRevealBox?.classList.add('hidden');
